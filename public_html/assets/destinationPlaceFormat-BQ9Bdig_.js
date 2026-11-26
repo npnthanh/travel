@@ -1,0 +1,1 @@
+function e(e){if(!e?.name)return``;let t=[e.district?.name||e.district_name,e.district?.province?.name||e.province_city||e.destination?.province_city].filter(Boolean).join(`, `);return t?`${e.name} — ${t}`:e.name}function t(e){return String(e?.address||``).trim()}export{t as n,e as t};

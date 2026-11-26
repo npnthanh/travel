@@ -1,0 +1,1 @@
+import{r as e}from"./react-Dy4XRSJw.js";import{t}from"./SettingsDetailPage-sM6rhLRp.js";var n=e();function r(){return(0,n.jsx)(t,{sectionId:`security`})}export{r as default};

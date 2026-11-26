@@ -1,0 +1,31 @@
+# Laravel
+/laravel_app/vendor/
+/laravel_app/node_modules/
+/laravel_app/.env
+/laravel_app/.env.backup
+/laravel_app/.env.production
+/laravel_app/.phpunit.result.cache
+/laravel_app/Homestead.json
+/laravel_app/Homestead.yaml
+/laravel_app/auth.json
+/laravel_app/npm-debug.log
+/laravel_app/yarn-error.log
+
+# Laravel storage & cache
+/laravel_app/storage/*.key
+/laravel_app/storage/logs/*.log
+/laravel_app/storage/framework/cache/data/*
+!/laravel_app/storage/framework/cache/data/.gitignore
+/laravel_app/storage/framework/sessions/*
+!/laravel_app/storage/framework/sessions/.gitignore
+/laravel_app/storage/framework/views/*
+!/laravel_app/storage/framework/views/.gitignore
+/laravel_app/bootstrap/cache/*.php
+!/laravel_app/bootstrap/cache/.gitignore
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

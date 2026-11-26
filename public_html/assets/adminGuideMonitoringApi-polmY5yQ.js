@@ -1,0 +1,1 @@
+import{s as e}from"./index-C-5TubBg.js";async function t(t={}){let n=await e.get(`/admin/guides/presence`,{params:t});return n?.data??n}async function n(t,n={}){let r=await e.get(`/admin/guides/${t}/activity-history`,{params:n});return r?.data??r}export{t as n,n as t};

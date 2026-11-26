@@ -1,0 +1,1 @@
+var e=[{value:`departure`,label:`Điểm xuất phát`},{value:`transport`,label:`Di chuyển`},{value:`sightseeing`,label:`Điểm tham quan`},{value:`meal`,label:`Ăn uống`},{value:`free_time`,label:`Thời gian tự do`},{value:`return`,label:`Điểm trở về`}],t=Object.fromEntries(e.map(e=>[e.value,e.label]));export{t as n,e as t};

@@ -1,0 +1,34 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Block dotfiles except ACME challenges, and executable files in uploads.
+    RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+    RewriteRule ^(?:storage|uploads)/.*\.(?:php[0-9]?|phtml|phar)(?:/|$) - [F,L,NC]
+
+    # API and health checks belong to Laravel.
+    RewriteRule ^(?:api(?:/|$)|up/?$) index.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Missing assets should be a 404 instead of returning the React document.
+    RewriteRule ^(?:assets|uploads)/ - [R=404,L]
+
+    # Missing public files may be signed Laravel filesystem downloads.
+    RewriteRule ^storage/ index.php [L]
+
+    # React Router handles browser navigation, including /admin and /auth.
+    RewriteRule ^ index.html [L]
+</IfModule>

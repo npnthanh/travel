@@ -1,0 +1,1 @@
+import{s as e}from"./index-C-5TubBg.js";async function t(){let t=await e.post(`/customer/presence/heartbeat`);return t?.data??t}async function n(){let t=await e.get(`/admin/customers/presence`);return t?.data?.data||t?.data||{}}export{t as n,n as t};
